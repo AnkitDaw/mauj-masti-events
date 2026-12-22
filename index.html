@@ -1029,7 +1029,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
 <section class="sec" id="process" aria-labelledby="proc-h">
   <div class="wrap">
     <div class="sh proc-sh"><div><h2 id="proc-h">Four steps.</h2></div><div class="hl-fig" id="hlfig" hidden></div></div>
-    <ol class="steps">
+    <ol class="steps" tabindex="0" aria-labelledby="proc-h">
       <li class="step"><span class="idx">01</span><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 12h6M9 16h4"/></svg><div><h3>Discover</h3><p>We start with a call about your goals, guest list and functions. Budget comes first, because it decides the venue, the date and how many people you can host.</p><small class="get"><b>You get:</b> a one-page brief to approve.</small></div></li>
       <li class="step"><span class="idx">02</span><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg><div><h3>Design</h3><p>We shape the concept and the flow of each function, shortlist venues that fit your date and budget, and line up vendor options for each part.</p><small class="get"><b>You get:</b> a concept, a venue shortlist and a line-by-line budget.</small></div></li>
       <li class="step"><span class="idx">03</span><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M8 14l3 3 5-6"/></svg><div><h3>Deliver</h3><p>We book the venue and vendors, check the terms that cause trouble later, such as alcohol, parking and cancellation, and track every payment. You approve changes before they happen.</p><small class="get"><b>You get:</b> a run sheet of who arrives when and where.</small></div></li>
@@ -2496,6 +2496,61 @@ addEventListener('load',function(){
 @media (max-width:420px){#notify .we-form{flex-wrap:wrap;height:auto;gap:0;padding:4px 8px 8px}#notify .we-inrow{flex:1 0 100%;padding:0 4px}#notify .we-btn{flex:1 0 100%;justify-content:center}#notify .we{margin-bottom:44px}}
 @media (max-width:360px){#notify .we-grid{padding-inline:14px}#notify .we-ico{display:none}#notify .we-btn{padding:0 10px}#notify .we-form{padding-left:12px}#notify .we-form .we-in::placeholder{font-size:14px}}
 @media (max-width:860px){#notify .we-grid{grid-template-columns:1fr;text-align:center;padding-inline:20px}#notify .lead{margin-inline:auto}}
+</style>
+<style>
+/* size pass: type and media follow the screen's height as well as its width */
+.hero h1{font-size:clamp(34px,min(7.6vw,13vh),104px)}
+.sh h2,.why h2,.dk h2,.bloom h2,#faq h2,#we-h{font-size:clamp(28px,min(4.4vw,7.5vh),56px)}
+@media (max-width:760px){.sh h2,.why h2,.dk h2,.bloom h2,#faq h2,#we-h{font-size:clamp(28px,8.5vw,34px)}}
+.talk h2{font-size:clamp(44px,min(9vw,12vh),96px)}
+.pg-time .when b{font-size:clamp(28px,min(4vw,6vh),48px)}
+.pg-gst .rate18{font-size:clamp(56px,min(8vw,12vh),104px)}
+@media (min-width:761px){
+  .slide{flex-basis:clamp(280px,56vh,430px)!important}
+  .why>.zoom{max-height:calc(100vh - 140px);min-height:0}
+  .bl-flower{max-width:min(520px,72vh)}
+}
+/* short, wide screens: a laptop with little height, or a phone on its side */
+@media (max-height:760px) and (min-width:700px){
+  :root{--section-gap:88px}
+  .ben li{padding-block:var(--space-sm)}
+  .why h2+.point{margin-top:var(--space-xs)}
+  .hero{min-height:min(88dvh,820px)}
+}
+@media (max-height:600px) and (min-width:700px){
+  .why{grid-template-columns:.8fr 1.2fr;gap:32px}
+  .why>.zoom{position:sticky;top:80px}
+  .cwheel{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+  .corbit{height:260px;position:sticky;top:80px}
+  .cpanel{grid-template-columns:minmax(0,1fr)}
+  .calc,.bloom{grid-template-columns:1fr 1fr}
+  .bloom{padding:24px;text-align:left}
+  .tiers{grid-template-columns:repeat(3,1fr)}.tier{padding:20px}
+  .pg-time ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pg-time li{border-top:2px solid color-mix(in oklab,var(--color-accent) 35%,transparent);padding:18px 16px 0 0}
+  .pg-time li::before{top:-8px}.pg-time li::after{display:none}
+  .hero-in{padding:var(--space-md)}.hero .sub{margin:var(--space-xs) 0 var(--space-md)}
+}
+/* phones: the same content, packed tighter */
+@media (max-width:600px){
+  .ben{margin-top:var(--space-md)}
+  .ben li{grid-template-columns:36px 1fr;gap:var(--space-sm);padding:var(--space-sm) var(--space-md)}
+  .ben .ic{width:36px;height:36px;border-radius:12px}.ben .ic svg{width:20px;height:20px}
+  .ben h3{font-size:18px;margin-bottom:2px}.ben p{font-size:15px}
+  .why .zoom{aspect-ratio:4/3;min-height:0!important}
+  .why{gap:24px}
+  .pg-time ol{grid-template-columns:1fr 1fr;gap:0 16px}
+  .pg-time li{border-top:2px solid color-mix(in oklab,var(--color-accent) 35%,transparent);padding:18px 0 16px}
+  .pg-time li::before{top:-8px}.pg-time li::after{display:none}
+  .pg-time .when{margin-bottom:4px}.pg-time li p{font-size:14px}
+  #process .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1 * var(--space-lg));padding:4px var(--space-lg) 16px;scroll-padding-inline:var(--space-lg)}
+  #process .step{flex:0 0 82%;scroll-snap-align:start}
+  .tier{padding:22px}.tier h3{font-size:26px}
+  .corbit{height:148px}
+  .cmain,.cside{padding:var(--space-lg) var(--space-md)}
+  .cside h4:nth-of-type(n){margin-bottom:var(--space-xs)}
+  .cside ul{margin-bottom:0}
+}
 </style>
 </body>
 </html>
