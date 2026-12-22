@@ -1,0 +1,17 @@
+/* Shared footer: the same block sits at the foot of every page. Colours come from the page. */
+footer.sf{max-width:none;margin:48px 0 0;padding:48px 0 32px;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);color:var(--muted);font:400 15px/1.5 "Figtree",system-ui,sans-serif}
+.sf-in{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px 24px;max-width:1200px;margin:0 auto;padding:0 20px}
+.sf a,.sf button{display:flex;align-items:center;min-height:36px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.sf a:hover,.sf button:hover{color:var(--ink);text-decoration:underline}
+footer.sf nav{display:block}
+footer.sf nav a{display:flex;padding:0;font-weight:400;color:inherit;box-shadow:none}
+footer.sf nav a:hover{color:var(--ink)}
+.sf nav p{margin:0 0 8px;color:var(--ink);font-weight:600}
+.sf-brand a{gap:10px;color:var(--ink);font-size:22px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.sf-brand a:hover{text-decoration:none}
+.sf-brand small{display:block;margin-top:4px;color:var(--accent);font-size:13px;font-weight:500;letter-spacing:0}
+.sf-lm{width:46px;height:46px;flex:0 0 auto}
+.sf-brand p{max-width:26ch;margin:16px 0 0}
+.sf-base{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.sf-base a:last-child{margin-left:auto}
+@media (max-width:760px){.sf-in{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}.sf a,.sf button,footer.sf nav a{min-height:44px}footer.sf{padding-bottom:104px}}

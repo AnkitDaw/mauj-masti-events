@@ -375,11 +375,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--color-focus);out
 .coord .zoom{width:96px;height:96px;border-radius:50%}
 @media (max-width:860px){.cgrid{grid-template-columns:1fr}.r2{grid-template-columns:1fr}}
 
-footer{padding:48px 0 var(--space-xl);border-top:1px solid var(--line);margin-top:var(--space-xl)}
-footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;color:var(--muted);font-size:15px}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-footer .col{display:grid;gap:var(--space-xs);align-content:flex-start}
-footer nav.col{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-lg);max-width:340px}
 
 /* mobile sticky CTA */
 .mbar{display:none}
@@ -443,7 +438,6 @@ summary{padding:var(--space-lg) 0}
 .res{box-shadow:0 40px 100px -30px color-mix(in oklab, var(--color-accent) 35%, transparent)}
 .coord{box-shadow:0 40px 90px -40px color-mix(in oklab, var(--shadow-ink) 55%, transparent)}
 .disc{border-radius:18px}
-footer{border-top:0}
 
 /* scroll reveal */
 html.js .rv{opacity:0;transform:translateY(34px) scale(.985);filter:blur(7px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
@@ -508,7 +502,6 @@ label.fc:has(input:checked){background:color-mix(in srgb,var(--accent) 12%,trans
 .logo .lm{width:40px;height:40px;flex:0 0 auto}
 .logo .lt{display:flex;flex-direction:column;line-height:1;font-weight:700;font-size:20px;letter-spacing:-.03em}
 .logo .lt small{font-size:11px;font-weight:600;color:var(--accent);margin-top:var(--space-2xs)}
-.flogo .lm{width:46px;height:46px}.flogo .lt{font-size:24px}
 
 /* gallery v2: edge-to-edge track, captions below */
 .car{padding:36px 20px var(--space-md)!important;scroll-padding-inline:20px!important;gap:20px}
@@ -790,6 +783,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
 @media (max-width:480px){nav>.pill{display:none}.logo{font-size:20px}header .wrap{gap:var(--space-xs)}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="footer.css">
 </head>
 <body>
 <div id="consent" role="region" aria-label="Storage choice" hidden><p>No tracking cookies here. May we remember your easter egg and reward on this device? <a href="legal.html#cookies">Details</a></p><div><button type="button" data-c="no">No thanks</button><button type="button" data-c="yes">Allow</button></div></div>
@@ -902,45 +896,8 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
   </div>
 </section>
 
-<section class="sec doors" id="doors" aria-labelledby="doors-h">
-  <div class="wrap">
-    <h2 id="doors-h" class="dh">Every celebration, <em>handled.</em></h2>
-    <div class="dgrid">
-      <a class="door" href="#book" data-type="Wedding"><img data-v="door-wedding" src="videos/wedding.jpg" alt="Flowers being arranged for a wedding" loading="lazy"><span class="dt"><b>Weddings</b><small>Roka to reception, in your family’s traditions.</small></span></a>
-      <a class="door" href="#book" data-type="Corporate event or conference"><img data-v="door-corporate" src="videos/corporate.jpg" alt="A speaker on stage at a corporate event" loading="lazy"><span class="dt"><b>Corporate events</b><small>Conferences, launches, offsites and annual days.</small></span></a>
-    </div>
-  </div>
-</section>
-<style>
-.doors .dh{font-size:clamp(40px,7vw,104px);letter-spacing:-.05em;line-height:.95;max-width:12em}
-.doors .dh em{font-style:normal;color:var(--hot)}
-.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);margin-top:var(--block-gap)}
-.door{position:relative;display:block;aspect-ratio:4/5;border-radius:32px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:var(--sh1)}
-.door img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.8,.2,1);will-change:transform}
-.door:hover img{scale:1.06}
-.door::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,8,16,.78))}
-.door .dt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:var(--space-lg);display:grid;gap:6px}
-.door .dt b{font-size:clamp(32px,4.4vw,60px);letter-spacing:-.04em;line-height:1}
-.door .dt small{font-size:17px;opacity:.9}
-.door:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
-@media (max-width:760px){.dgrid{grid-template-columns:1fr}.door{aspect-ratio:4/3}}
-@media (prefers-reduced-motion:reduce){.door img{transition:none}}
-</style>
-<script>
-(function(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var t=false;
-  function go(){t=false;[].forEach.call(document.querySelectorAll('.door img,.door video'),function(im){var r=im.parentNode.getBoundingClientRect(),k=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform='translateY('+(k*-6).toFixed(2)+'%)'})}
-  addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(go)}},{passive:true});go();
-})();
-</script>
 
-<section class="sec stmt" aria-label="Our promise">
-  <div class="wrap"><p class="big">One planner owns your event, <em>start</em> to <em>finish.</em> You see the budget. We handle the <em>rest.</em></p></div>
-</section>
 <style>
-.stmt .big{font-size:clamp(34px,6.4vw,96px);font-weight:600;letter-spacing:-.05em;line-height:1;max-width:15em;margin:0}
-.stmt .big em{font-style:normal;color:var(--hot)}
 #tone{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--tone,transparent);transition:background-color .9s ease}
 @media (prefers-reduced-motion:reduce){#tone{transition:none}}
 </style>
@@ -949,7 +906,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
 /* page tone: a soft tint behind the page that changes colour as you scroll between sections */
 (function(){
   var tone=document.getElementById('tone');if(!tone||!window.IntersectionObserver)return;
-  var A='var(--color-accent)',B='var(--color-accent-2)',map={cities:B,doors:A,guide:B,process:A,savings:'transparent',work:B,team:A,packages:B,faq:A,notify:B,book:A};
+  var A='var(--color-accent)',B='var(--color-accent-2)',map={cities:B,guide:B,process:A,savings:'transparent',work:B,team:A,packages:B,faq:A,notify:B,book:A};
   var tint=function(c){return c==='transparent'?c:'color-mix(in oklab,'+c+' 11%,transparent)'};
   var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&map[e.target.id]!==undefined)tone.style.setProperty('--tone',tint(map[e.target.id]))})},{rootMargin:'-45% 0px -50% 0px'});
   Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
@@ -1231,20 +1188,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
     </div>
   </div>
 </section>
-<section class="sec closer" aria-labelledby="closer-h">
-  <div class="wrap"><div class="cbox">
-    <img data-v="closer" src="videos/gala.jpg" alt="" loading="lazy">
-    <div class="ctext"><h2 id="closer-h">Your date. <em>Our</em> planning.</h2><p>Tell us about your event in Bangalore, Mumbai or Kolkata.</p></div>
-  </div></div>
-</section>
 <style>
-.closer .cbox{position:relative;overflow:hidden;border-radius:32px;background:var(--dk);color:#fff;text-align:center}
-.closer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.closer .cbox::after{content:"";position:absolute;inset:0;background:rgba(20,8,16,.68)}
-.closer .ctext{position:relative;z-index:1;padding:clamp(56px,10vw,140px) var(--space-md);display:grid;gap:var(--space-md);justify-items:center}
-.closer h2{font-size:clamp(44px,8vw,96px);letter-spacing:-.04em;line-height:.98}
-.closer h2 em{font-style:normal;color:var(--color-accent-2)}
-.closer p{font-size:19px}
 header nav button.menu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
 header nav button.menu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 dialog.mpanel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--dk);color:var(--dk-ink);overflow:auto}
@@ -1262,14 +1206,14 @@ html:has(dialog.mpanel[open]){overflow:hidden}
 </style>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="col"><strong class="logo flogo" style="color:var(--ink)"><svg class="lm" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 14Q50 26 94 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="80" r="7" fill="#ef7d1a"/><circle cx="14" cy="65" r="7" fill="#f5b73a"/><circle cx="14" cy="50" r="7" fill="#a9004a"/><circle cx="14" cy="35" r="7" fill="#ef7d1a"/><circle cx="14" cy="22" r="7" fill="#f5b73a"/><circle cx="27" cy="32" r="7" fill="#a9004a"/><circle cx="38.5" cy="43" r="7" fill="#ef7d1a"/><circle cx="50" cy="54" r="7" fill="#f5b73a"/><circle cx="61.5" cy="43" r="7" fill="#a9004a"/><circle cx="73" cy="32" r="7" fill="#ef7d1a"/><circle cx="86" cy="22" r="7" fill="#f5b73a"/><circle cx="86" cy="35" r="7" fill="#a9004a"/><circle cx="86" cy="50" r="7" fill="#ef7d1a"/><circle cx="86" cy="65" r="7" fill="#f5b73a"/><circle cx="86" cy="80" r="7" fill="#a9004a"/></svg><span class="lt">Mauj Masti <small>Events</small></span></strong><span>© 2026 Mauj Masti Events. Event management in Bangalore, Mumbai and Kolkata.</span></div>
-    <div class="col"><a href="tel:+918369618454">+91 83696 18454</a><a href="https://wa.me/918369618454" target="_blank" rel="noopener">WhatsApp</a></div>
-    <nav class="col" aria-label="Footer"><a href="#cities">Cities</a><a href="#guide">Plan smart</a><a href="#savings">Fee calculator</a><a href="#faq">FAQ</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-    <div class="col"><a href="#top">Back to top</a></div>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-brand"><a href="#top"><svg class="sf-lm" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 14Q50 26 94 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="80" r="7" fill="#ef7d1a"/><circle cx="14" cy="65" r="7" fill="#f5b73a"/><circle cx="14" cy="50" r="7" fill="#a9004a"/><circle cx="14" cy="35" r="7" fill="#ef7d1a"/><circle cx="14" cy="22" r="7" fill="#f5b73a"/><circle cx="27" cy="32" r="7" fill="#a9004a"/><circle cx="38.5" cy="43" r="7" fill="#ef7d1a"/><circle cx="50" cy="54" r="7" fill="#f5b73a"/><circle cx="61.5" cy="43" r="7" fill="#a9004a"/><circle cx="73" cy="32" r="7" fill="#ef7d1a"/><circle cx="86" cy="22" r="7" fill="#f5b73a"/><circle cx="86" cy="35" r="7" fill="#a9004a"/><circle cx="86" cy="50" r="7" fill="#ef7d1a"/><circle cx="86" cy="65" r="7" fill="#f5b73a"/><circle cx="86" cy="80" r="7" fill="#a9004a"/></svg><span>Mauj Masti <small>Events</small></span></a><p>Event management in Bangalore, Mumbai and Kolkata.</p></div>
+    <nav aria-label="Explore"><p>Explore</p><a href="#cities">Cities</a><a href="#guide">Plan smart</a><a href="#savings">Fee calculator</a><a href="#faq">FAQ</a><a href="about.html">About</a></nav>
+    <nav aria-label="Talk to us"><p>Talk to us</p><a href="tel:+918369618454">+91 83696 18454</a><a href="https://wa.me/918369618454" target="_blank" rel="noopener">WhatsApp</a><a href="contact.html">Contact</a></nav>
+    <nav aria-label="Policies"><p>Policies</p><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a><a href="legal.html#refunds">Refunds</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#logo">Logo use</a><a href="legal.html#your-data">Delete my data</a><a href="legal.html#business">Business details</a></nav>
+    <div class="sf-base"><span>© 2026 Mauj Masti Events</span><button type="button" id="choices">Storage choices</button><a href="#top">Back to top</a></div>
   </div>
-<div class="wrap legal-links"><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a><a href="legal.html#refunds">Refunds</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#your-data">Delete my data</a><a href="legal.html#business">Business details</a><button type="button" id="choices">Storage choices</button></div>
 </footer>
 
 <div class="mbar" id="mbar"><a class="pill" href="#book">Book a call <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="pill wa-m" id="wam" href="#book" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;fill:currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.3 5.3 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.3.7a2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg></a></div>
@@ -2146,7 +2090,7 @@ mk('hlplot',window.hairlinePlot,'dark','A bar chart of seven tabs. Move the poin
   nav.insertBefore(b,nav.querySelector('.tgl'));
   // full-screen menu: a native modal dialog gives the focus trap and Escape for free
   var p=document.createElement('dialog');p.className='mpanel';p.id='mpanel';p.setAttribute('aria-label','Menu');
-  p.innerHTML='<button type="button" class="mx">Close</button><div class="mgrid"><div class="mtiles" aria-hidden="true"><img src="videos/wedding.jpg" alt="" loading="lazy"><img src="videos/corporate.jpg" alt="" loading="lazy"><img src="videos/launch.jpg" alt="" loading="lazy"><img src="videos/birthday.jpg" alt="" loading="lazy"></div><nav class="mlinks" aria-label="All sections"><a href="#top">Home</a><a href="#doors">What we plan</a><a href="#cities">Cities</a><a href="#seasons">Peak seasons</a><a href="#savings">Fee</a><a href="#faq">Questions</a><a href="#book">Book a call</a></nav></div>';
+  p.innerHTML='<button type="button" class="mx">Close</button><div class="mgrid"><div class="mtiles" aria-hidden="true"><img src="videos/wedding.jpg" alt="" loading="lazy"><img src="videos/corporate.jpg" alt="" loading="lazy"><img src="videos/launch.jpg" alt="" loading="lazy"><img src="videos/birthday.jpg" alt="" loading="lazy"></div><nav class="mlinks" aria-label="All sections"><a href="#top">Home</a><a href="#moments">What we plan</a><a href="#cities">Cities</a><a href="#seasons">Peak seasons</a><a href="#savings">Fee</a><a href="#faq">Questions</a><a href="#book">Book a call</a></nav></div>';
   document.body.appendChild(p);
   function set(o){if(o!==p.open){if(o)p.showModal();else p.close()}}
   b.addEventListener('click',function(){set(true);h.classList.add('open');b.setAttribute('aria-expanded','true')});
@@ -2371,14 +2315,10 @@ mk('hlplot',window.hairlinePlot,'dark','A bar chart of seven tabs. Move the poin
 })();
 </script>
 <style>
-.door video{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
-.closer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vtoggle{display:inline-grid;place-items:center;flex:0 0 auto;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
 .vtoggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:981px){header nav button.menu{display:none}}
-.doors .dh em,.stmt .big em{color:var(--color-accent)}
 .dk input[type=range]{min-height:44px}
-footer a{display:inline-block;min-height:32px;padding-block:6px}
 #savings .feebig{font-size:clamp(40px,5vw,60px);font-weight:600;letter-spacing:-.04em;color:var(--dk-ink);margin:0 0 var(--space-md)}
 #savings .net{font-size:34px}
 </style>
@@ -2393,7 +2333,7 @@ addEventListener('load',function(){
     var n=img.dataset.v||img.getAttribute('src').slice(7,-4),v=document.createElement('video');
     v.muted=v.loop=v.playsInline=true;v.preload='none';v.poster='videos/'+n+'.jpg';v.src='videos/'+n+'.mp4';
     v.className=img.className;if(img.alt)v.setAttribute('aria-label',img.alt);else v.setAttribute('aria-hidden','true');
-    if(!img.closest('.door,.closer')){v.style.cssText=img.style.cssText;v.style.display='block';v.style.width='100%';v.style.height='100%';v.style.objectFit='cover'}
+    {v.style.cssText=img.style.cssText;v.style.display='block';v.style.width='100%';v.style.height='100%';v.style.objectFit='cover'}
     v.onerror=function(){v.replaceWith(img)};
     img.replaceWith(v);all.push(v);io.observe(v);
   });
@@ -2538,8 +2478,6 @@ addEventListener('load',function(){
 #consent div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #consent button{min-height:44px;border-radius:99px;border:1.5px solid var(--color-accent);background:var(--card);color:var(--ink);font:600 15px var(--font-body);cursor:pointer}
 @media (max-width:860px){#consent{right:16px;max-width:none;bottom:92px}}
-.legal-links{justify-content:flex-start!important;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;padding-block:8px}
-.legal-links a,.legal-links button{min-height:44px;display:inline-flex;align-items:center;color:inherit;text-decoration:underline;background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .inv-terms{font-size:13px;margin:0}
 .we-rim:focus-within{outline:2px solid var(--color-focus);outline-offset:2px}
 </style>

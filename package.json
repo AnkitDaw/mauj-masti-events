@@ -4,7 +4,7 @@
   "private": true,
   "description": "Mauj Masti Events website (static)",
   "scripts": {
-    "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of ['index.html','legal.html','about.html','contact.html','robots.txt','sitemap.xml','llms.txt','index.md','.htaccess','fonts','vendor','videos'])fs.cpSync(f,'dist/'+f,{recursive:true})\""
+    "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of ['index.html','legal.html','about.html','contact.html','robots.txt','sitemap.xml','llms.txt','index.md','footer.css','.htaccess','fonts','vendor','videos'])fs.cpSync(f,'dist/'+f,{recursive:true})\""
   },
   "engines": { "node": ">=18" }
 }
