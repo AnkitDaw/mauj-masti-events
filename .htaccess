@@ -9,7 +9,11 @@ RewriteRule ^$ index.md [L]
 
 <IfModule mod_headers.c>
 <FilesMatch "^index\.(html|md)$">
-Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header set Link "</llms.txt>; rel=alternate, </index.md>; rel=alternate"
 Header append Vary Accept
+</FilesMatch>
+# names are not versioned, so a week, not forever
+<FilesMatch "\.(mp4|jpg|woff2)$">
+Header set Cache-Control "public, max-age=604800"
 </FilesMatch>
 </IfModule>
