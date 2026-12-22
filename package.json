@@ -1,0 +1,10 @@
+{
+  "name": "mauj-masti-events",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mauj Masti Events website (static)",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of ['index.html','legal.html','fonts','vendor','videos'])fs.cpSync(f,'dist/'+f,{recursive:true})\""
+  },
+  "engines": { "node": ">=18" }
+}
