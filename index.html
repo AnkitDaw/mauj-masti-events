@@ -1833,7 +1833,7 @@ html:has(dialog.mpanel[open]){overflow:hidden}
   ['wa','wam'].forEach(function(id){if($(id))$(id).addEventListener('click',wa)});
   // enquiry form
   // paste the Google Apps Script web app URL here (see Code.gs)
-  var SHEET_URL='https://script.google.com/macros/s/AKfycbwAnG35BFxoQtNW9alJitIPuLx6NeMBDH0QKu04NZyGM2oRc-7A3iCZVO9OOJZtEPOz/exec';
+  var SHEET_URL='https://script.google.com/macros/s/AKfycbzCMHhYBH8m-9bYffF75_8TNBN7nMEY3bMWR3Zwa8Ade8g05nKL_XS-bWTUrbVQiRRE/exec';
   function send(data){
     return fetch(SHEET_URL,{method:'POST',body:new URLSearchParams(data)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0});
   }
