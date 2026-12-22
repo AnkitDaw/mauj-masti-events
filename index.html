@@ -344,7 +344,7 @@ nav a:not(.pill):hover{color:var(--ink)}
 .tier ul{margin:0 0 var(--space-lg);padding-left:20px;color:var(--muted)}
 .tier.hl2 ul,.tier.hl2 .d{color:var(--dk-mute)}
 .tier .d{color:var(--muted);margin-top:var(--space-xs)}
-.tier .pill{margin-top:auto;justify-content:center}
+.tier-cta{display:flex;justify-content:center;margin-top:var(--space-lg)}
 .tag{align-self:flex-start;background:var(--hot);color:var(--on-gold);font-size:13px;font-weight:700;padding:var(--space-2xs) var(--space-sm);border-radius:99px;margin-bottom:var(--space-md)}
 @media (max-width:900px){.tiers{grid-template-columns:1fr}}
 
@@ -755,6 +755,7 @@ nav a:not(.pill)[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--
   .mpanel a[aria-current]{color:var(--accent)}
   .mpanel .pill{justify-content:center;margin-top:20px;min-height:52px;padding:0 24px;font-size:16px}
 }
+html.at-hero nav>.pill.black{visibility:hidden}
 nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
 /* interactive hero: the video drifts against the pointer and a warm spotlight follows it */
 .hbg{scale:1.08;translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-10px);transition:translate .4s var(--ease-out)}
@@ -851,7 +852,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
       <div class="cbtns"><button class="cbtn" type="button" id="prev" aria-label="Previous slide" aria-controls="car">←</button><button class="cbtn" type="button" id="next" aria-label="Next slide" aria-controls="car"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div></div>
     <p class="lead">Swipe, scroll or use the arrows. Tap any event to plan something like it.</p>
   </div>
-  <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Event gallery" tabindex="0"><a class="slide" href="#book" data-type="Wedding"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a floral wedding arch with string lights"><use href="#s-wedding"/></svg></div><div class="cap"><h3>Weddings, planned end to end</h3><p>Mandap and stage design, floral decor, guest hospitality and every function from mehendi to reception run to one schedule.</p><div class="chips"><span>Mandap and stage</span><span>Decor and flowers</span><span>Guest hospitality</span></div><span class="go">Plan something like this <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a><a class="slide" href="#book" data-type="Corporate event or conference"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a conference stage with a presentation screen"><use href="#s-corporate"/></svg></div><div class="cap"><h3>Conferences and summits</h3><p>Registration, stage and AV, speaker coordination and delegate hospitality, handled by one point of contact.</p><div class="chips"><span>Stage and AV</span><span>Registration</span><span>Delegate hospitality</span></div><span class="go">Plan something like this <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a><a class="slide" href="#book" data-type="Birthday or private party"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of balloons and a birthday cake"><use href="#s-birthday"/></svg></div><div class="cap"><h3>Birthdays and private parties</h3><p>Themed decor, entertainment, food and a run-of-show.</p><div class="chips"><span>Theme and decor</span><span>Entertainment</span><span>Food and cake</span></div><span class="go">Plan something like this <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a><a class="slide" href="#book" data-type="Product launch or gala"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a launch stage with spotlights"><use href="#s-launch"/></svg></div><div class="cap"><h3>Product launches</h3><p>Venue branding, stage reveal, press and guest flow, planned around your launch moment.</p><div class="chips"><span>Branding</span><span>Stage reveal</span><span>Guest flow</span></div><span class="go">Plan something like this <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a><a class="slide" href="#book" data-type="Product launch or gala"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a candlelit gala dinner with a chandelier"><use href="#s-gala"/></svg></div><div class="cap"><h3>Gala dinners and award nights</h3><p>Seating, lighting, hosting and a polished evening programme, from the first arrival to the last toast.</p><div class="chips"><span>Seating and lighting</span><span>Hosting</span><span>Programme</span></div><span class="go">Plan something like this <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a><a class="slide" href="#book" data-type="Corporate event or conference"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of three event planners together"><use href="#s-team"/></svg></div><div class="cap"><h3>Team offsites and annual days</h3><p>Venue and travel, team activities, dinners and stage shows that bring people together.</p><div class="chips"><span>Venue and travel</span><span>Team activities</span><span>Annual day shows</span></div><span class="go">Plan something like this <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a></div>
+  <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Event gallery" tabindex="0"><a class="slide" href="#book" data-type="Wedding"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a floral wedding arch with string lights"><use href="#s-wedding"/></svg></div><div class="cap"><h3>Weddings, planned end to end</h3><p>Mandap and stage design, floral decor, guest hospitality and every function from mehendi to reception run to one schedule.</p><div class="chips"><span>Mandap and stage</span><span>Decor and flowers</span><span>Guest hospitality</span></div></div></a><a class="slide" href="#book" data-type="Corporate event or conference"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a conference stage with a presentation screen"><use href="#s-corporate"/></svg></div><div class="cap"><h3>Conferences and summits</h3><p>Registration, stage and AV, speaker coordination and delegate hospitality, handled by one point of contact.</p><div class="chips"><span>Stage and AV</span><span>Registration</span><span>Delegate hospitality</span></div></div></a><a class="slide" href="#book" data-type="Birthday or private party"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of balloons and a birthday cake"><use href="#s-birthday"/></svg></div><div class="cap"><h3>Birthdays and private parties</h3><p>Themed decor, entertainment, food and a run-of-show.</p><div class="chips"><span>Theme and decor</span><span>Entertainment</span><span>Food and cake</span></div></div></a><a class="slide" href="#book" data-type="Product launch or gala"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a launch stage with spotlights"><use href="#s-launch"/></svg></div><div class="cap"><h3>Product launches</h3><p>Venue branding, stage reveal, press and guest flow, planned around your launch moment.</p><div class="chips"><span>Branding</span><span>Stage reveal</span><span>Guest flow</span></div></div></a><a class="slide" href="#book" data-type="Product launch or gala"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a candlelit gala dinner with a chandelier"><use href="#s-gala"/></svg></div><div class="cap"><h3>Gala dinners and award nights</h3><p>Seating, lighting, hosting and a polished evening programme, from the first arrival to the last toast.</p><div class="chips"><span>Seating and lighting</span><span>Hosting</span><span>Programme</span></div></div></a><a class="slide" href="#book" data-type="Corporate event or conference"><div class="zoom pic"><span class="chip">Stock clip</span><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of three event planners together"><use href="#s-team"/></svg></div><div class="cap"><h3>Team offsites and annual days</h3><p>Venue and travel, team activities, dinners and stage shows that bring people together.</p><div class="chips"><span>Venue and travel</span><span>Team activities</span><span>Annual day shows</span></div></div></a></div>
   <div class="wrap"><div class="dots" id="dots" aria-label="Choose a slide"></div></div>
 </section>
 
@@ -872,7 +873,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
         <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h3>Venues matched to you</h3><p>Shortlists built around your style, guest count and budget, not a generic list.</p></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>A team on the day</h3><p>Coordinators run the schedule on site.</p></div></li>
       </ul>
-      <div class="cta-row"><a class="pill" href="#book">Talk to a planner <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="t" href="#savings">Work out our fee</a></div>
+      <div class="cta-row"><a class="t" href="#savings">Work out our fee</a></div>
     </div>
   </div>
 </section>
@@ -967,7 +968,6 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
           <button type="button" aria-pressed="false" data-n="Kolkata">Kolkata</button>
         </div>
         <p class="bl-now" role="status"><b id="bl-range">Bangalore: mostly November to February.</b> <span id="bl-when"></span></p>
-        <a class="pill" id="bl-go" href="#book" data-city="Bangalore">Plan in Bangalore</a>
         <noscript><p>Mumbai’s season often runs to March. Bangalore and Kolkata: mostly November to February.</p></noscript>
       </div>
       <svg class="bl-flower" viewBox="-204 -204 408 408" aria-hidden="true"><defs><radialGradient id="bl-grad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="200"><stop offset=".4" stop-color="#f0547a"/><stop offset=".62" stop-color="#ff9d2e"/><stop offset="1" stop-color="#ffd24a"/></radialGradient></defs>
@@ -1017,7 +1017,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
 /* fill peak months and outline the current one */
 (function(){
   var C={Bangalore:[[10,11,0,1],'Nov–Feb','November to February'],Mumbai:[[10,11,0,1,2],'Nov–Mar','November to March'],Kolkata:[[10,11,0,1],'Nov–Feb','November to February']};
-  var box=document.querySelector('.bloom'),go=document.getElementById('bl-go'),pts=box.querySelectorAll('.pt'),m=new Date().getMonth();
+  var box=document.querySelector('.bloom'),pts=box.querySelectorAll('.pt'),m=new Date().getMonth();
   var dot=document.getElementById('bl-today'),a=m*Math.PI/6;dot.setAttribute('cx',106*Math.sin(a));dot.setAttribute('cy',-106*Math.cos(a));dot.removeAttribute('hidden');
   function show(n){
     var c=C[n];
@@ -1026,7 +1026,6 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
     document.getElementById('bl-short').textContent=c[1];
     document.getElementById('bl-range').textContent=n+': mostly '+c[2]+'.';
     document.getElementById('bl-when').textContent=c[0].indexOf(m)>-1?'The dot marks this month: it’s peak season now.':'The dot marks this month. Peak starts in November.';
-    go.textContent='Plan in '+n;go.dataset.city=n;
   }
   box.querySelector('.bl-cities').addEventListener('click',function(e){if(e.target.dataset.n)show(e.target.dataset.n)});
   show('Bangalore');
@@ -1144,10 +1143,11 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
   <div class="wrap">
     <div class="sh"><div><h2 id="pack-h">Packages.</h2></div></div>
     <div class="tiers">
-      <article class="tier"><h3>Day-of coordination</h3><p class="d">You plan, we run it.</p><p class="d">Fee: 10% of event budget plus 18% GST. Vendor costs are separate.</p><ul><li>Planning handover meeting</li><li>On-site team</li><li>Vendor coordination</li></ul><a class="pill ghost" href="#book">Book a call</a></article>
-      <article class="tier hl2"><h3>Partial planning</h3><p class="flag">Most flexible</p><p class="d">Help where you need it most.</p><p class="d">Fee: 10% of event budget plus 18% GST. Vendor costs are separate.</p><ul><li>Everything in day-of</li><li>Venue and vendor sourcing</li><li>Budget and timeline</li></ul><a class="pill" href="#book">Book a call</a></article>
-      <article class="tier"><h3>Full planning</h3><p class="d">Start to finish, handled.</p><p class="d">Fee: 10% of event budget plus 18% GST. Vendor costs are separate.</p><ul><li>Everything in partial</li><li>Design and decor</li><li>Guest management</li></ul><a class="pill ghost" href="#book">Book a call</a></article>
+      <article class="tier"><h3>Day-of coordination</h3><p class="d">You plan, we run it.</p><p class="d">Fee: 10% of event budget plus 18% GST. Vendor costs are separate.</p><ul><li>Planning handover meeting</li><li>On-site team</li><li>Vendor coordination</li></ul></article>
+      <article class="tier hl2"><h3>Partial planning</h3><p class="flag">Most flexible</p><p class="d">Help where you need it most.</p><p class="d">Fee: 10% of event budget plus 18% GST. Vendor costs are separate.</p><ul><li>Everything in day-of</li><li>Venue and vendor sourcing</li><li>Budget and timeline</li></ul></article>
+      <article class="tier"><h3>Full planning</h3><p class="d">Start to finish, handled.</p><p class="d">Fee: 10% of event budget plus 18% GST. Vendor costs are separate.</p><ul><li>Everything in partial</li><li>Design and decor</li><li>Guest management</li></ul></article>
     </div>
+    <p class="tier-cta"><a class="pill" href="#book">Book a call</a></p>
   </div>
 </section>
 
@@ -1157,7 +1157,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
       <h2 id="faq-h">Before you book.</h2>
       <p>What families and teams usually need to know first.</p>
       <p>Something else on your mind?</p>
-      <p class="fq-cta"><a class="pill" href="https://wa.me/918369618454" target="_blank" rel="noopener">Ask on WhatsApp</a><a href="tel:+918369618454">or call +91 83696 18454</a></p>
+      <p class="fq-cta"><a href="https://wa.me/918369618454" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
     </div>
     <div class="faq">
         <div class="fq-group"><h3>Money</h3>
@@ -1234,7 +1234,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
 <section class="sec closer" aria-labelledby="closer-h">
   <div class="wrap"><div class="cbox">
     <img data-v="closer" src="videos/gala.jpg" alt="" loading="lazy">
-    <div class="ctext"><h2 id="closer-h">Your date. <em>Our</em> planning.</h2><p>Tell us about your event in Bangalore, Mumbai or Kolkata.</p><a class="pill" href="#book">Book a call</a></div>
+    <div class="ctext"><h2 id="closer-h">Your date. <em>Our</em> planning.</h2><p>Tell us about your event in Bangalore, Mumbai or Kolkata.</p></div>
   </div></div>
 </section>
 <style>
@@ -1624,9 +1624,12 @@ html:has(dialog.mpanel[open]){overflow:hidden}
   // hide the mobile CTA bar while the form is on screen
   var bar=$('mbar'),bk=$('book');
   if(bar&&bk&&window.IntersectionObserver)new IntersectionObserver(function(en){bar.classList.toggle('hide',en[0].isIntersecting)}).observe(bk);
-  // while the hero is on screen it has its own Book a call button, so the bar shrinks to the WhatsApp button
-  var hero=$('top');
-  if(bar&&hero&&window.IntersectionObserver)new IntersectionObserver(function(en){bar.classList.toggle('min',en[0].intersectionRatio>.35)},{threshold:[0,.35,.6]}).observe(hero);
+  // a sticky Book a call steps aside while the page shows one of its own
+  if(bar&&window.IntersectionObserver){
+    var own=[].filter.call(document.querySelectorAll('a.pill[href="#book"]'),function(x){return !x.closest('nav,header,#mbar')}),up=new Set();
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){up[e.isIntersecting?'add':'delete'](e.target)});bar.classList.toggle('min',up.size>0);document.documentElement.classList.toggle('at-hero',up.has(own[0]))});
+    own.forEach(function(x){io.observe(x)});
+  }
 })();
 </script>
 <script>
