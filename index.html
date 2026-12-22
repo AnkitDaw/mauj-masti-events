@@ -903,7 +903,7 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
       <div class="yr-head">
         <div>
           <h2 id="seasons-h">When each city is busiest.</h2>
-          <p>Pick a month and watch your venue. Gold months are wedding season, when venues are often booked 8 to 12 months ahead.</p>
+          <p>Pick a month and see what your venue could look like. Gold months are wedding season, when venues are often booked 8 to 12 months ahead.</p>
         </div>
         <div class="bl-cities" role="group" aria-label="Choose a city">
           <button type="button" aria-pressed="true" data-n="Bangalore">Bangalore</button>
@@ -946,6 +946,9 @@ nav>.pill.black{padding:0 22px;justify-content:center;white-space:nowrap}
 .yr-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:var(--space-sm) 0}
 .yr-months button{position:relative;min-height:52px;padding:6px 0 12px;border:0;border-radius:14px;background:oklch(100% 0 0/.1);color:var(--dk-ink);font:600 15px var(--font-body);cursor:pointer;transition:transform .2s var(--ease),background-color .2s}
 .yr-months button::after{content:"";position:absolute;left:22%;right:22%;bottom:7px;height:4px;border-radius:4px;background:oklch(100% 0 0/.18)}
+.yr-months small{display:block;font:500 12px var(--font-body);opacity:.85}
+@media (max-width:700px){.yr-months small{font-size:11px}}
+@media (max-width:370px){.yr-months{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .yr-months button.peak::after{background:oklch(82% .15 80)}
 .yr-months button.now{box-shadow:inset 0 0 0 1.5px oklch(100% 0 0/.6)}
 .yr-months button[aria-pressed="true"]{background:#fff;color:oklch(24% .06 330);transform:translateY(-4px)}
@@ -2528,17 +2531,23 @@ addEventListener('load',function(){
   var now=new Date().getMonth(),month=now,city='Bangalore',timer=0,scene3d=null;
   var kind='any',view=box.querySelector('.yr-view'),strip=document.getElementById('yr-months'),play=document.getElementById('yr-play');
   var btns=NAMES.map(function(n,i){var b=document.createElement('button');b.type='button';b.textContent=n.slice(0,3);if(i===now)b.className='now';b.addEventListener('click',function(){stop();month=i;show()});strip.appendChild(b);return b});
+  /* months outside wedding season picture other events (illustration, not booking data); monsoon stays indoor-type */
+  var OTHER=['concert','company','concert','company','party','company','launch','company','party','concert','launch','concert'];
+  var WORD={wedding:'Wedding',concert:'Concert',company:'Office',launch:'Launch',party:'Party'},AN={wedding:'a wedding',concert:'a concert',company:'an office event',launch:'a launch',party:'a party'};
+  function picture(i){return kind!=='any'?kind:C[city][0].indexOf(i)>-1?'wedding':OTHER[i]}
   function peak(){return C[city][0].indexOf(month)>-1}
   function mood(){return peak()?'peak':month>4&&month<9?'rain':'off'}
   function show(){
-    btns.forEach(function(b,i){var p=C[city][0].indexOf(i)>-1;b.classList.toggle('peak',p);b.setAttribute('aria-pressed',i===month);b.setAttribute('aria-label',NAMES[i].slice(0,3)+(p?', peak season':'')+(i===now?', this month':''))});
-    var wed=kind==='wedding',m=mood();if(!wed&&m==='off')m='peak';view.dataset.mood=m;
+    btns.forEach(function(b,i){var p=C[city][0].indexOf(i)>-1,w=WORD[picture(i)];b.innerHTML=NAMES[i].slice(0,3)+' <small>'+w+'</small>';b.classList.toggle('peak',p);b.setAttribute('aria-pressed',i===month);b.setAttribute('aria-label',NAMES[i].slice(0,3)+' '+w+(p?', wedding season':'')+(i===now?', this month':''))});
+    var pic=picture(month),wed=kind==='wedding',m=mood();if(!wed&&m==='off')m='peak';view.dataset.mood=m;
     document.getElementById('yr-month').textContent=NAMES[month];
-    document.getElementById('yr-when').textContent=(wed
+    document.getElementById('yr-when').textContent=(kind==='any'
+      ?(peak()?'Peak wedding season in '+city:(m==='rain'?'Monsoon in ':'Outside wedding season in ')+city+'. Pictured: '+AN[pic])
+      :wed
       ?(peak()?'Peak wedding season in '+city:m==='rain'?'Monsoon, outside peak season in '+city:'Outside peak season in '+city)
       :(peak()?'Wedding season in '+city+': venues are in demand, so book early':m==='rain'?'Monsoon in '+city+': plan for an indoor venue':'Outside wedding season in '+city))+(month===now?'. That’s this month.':'.');
     document.getElementById('bl-range').textContent=city+': mostly '+C[city][1]+'.';
-    if(scene3d)scene3d(city,m,kind);
+    if(scene3d)scene3d(city,m,pic);
   }
   addEventListener('mm-kind',function(e){kind=e.detail;show()});
   box.querySelector('.bl-cities').addEventListener('click',function(e){var n=e.target.dataset.n;if(!n)return;city=n;[].forEach.call(this.children,function(b){b.setAttribute('aria-pressed',b.dataset.n===n)});show()});
@@ -2647,7 +2656,15 @@ addEventListener('load',function(){
     add(pa,cyl(.75,.75,.08,32),cream,0,.55);add(pa,cyl(.1,.16,.55,12),gold,0,.27);
     add(pa,cyl(.45,.45,.3,32),mat(0xff8fb3),0,.74);add(pa,cyl(.3,.3,.26,32),cream,0,1.02);for(i=0;i<5;i++)add(pa,ball(.045),lit(0xffc23a),Math.cos(i*1.256)*.16,1.22,Math.sin(i*1.256)*.16);
     [-1.6,-1.25,1.25,1.6].forEach(function(x,k){var h=1.7+(k%2)*.45;add(pa,cyl(.012,.012,h,4),cream,x,h/2,-.3);add(pa,ball(.3),mat(bal[k],{roughness:.3}),x,h+.25,-.3).scale.y=1.2});
-    var kindNow='any';
+    var kindNow='wedding',beams=[],gig=stages.concert=group();
+    add(gig,cube(3.6,.42,1.7),steelD,0,.21,-.5);add(gig,cube(3.4,1.5,.08),mat(0x3b1150,{emissive:0x2a0a45}),0,1.2,-1.3);
+    [-1.75,1.75].forEach(function(x){add(gig,cyl(.05,.05,2.4,8),steelD,x,1.6,-1.2);add(gig,cube(.42,.95,.36),steelD,x,.9,-.1);[0,1].forEach(function(k){add(gig,ball(.12),lit(0x9a93a8),x,.72+k*.34,.09).scale.z=.3})});
+    add(gig,cube(3.6,.08,.08),steelD,0,2.8,-1.2);
+    function person(x,z,c){add(gig,cyl(.08,.17,.52,10),mat(c),x,.68,z);add(gig,ball(.13),mat(0xc98a62),x,1.07,z)}
+    person(0,-.1,0xffd23f);person(-.95,-.65,0x2ec4b6);person(.95,-.7,0xff5c8a);
+    add(gig,cyl(.012,.012,.62,6),cream,.17,.72,.05);add(gig,ball(.05),steelD,.17,1.04,.05);
+    add(gig,cyl(.2,.2,.24,20),red,.95,.56,-.35).rotation.x=Math.PI/2;add(gig,cyl(.12,.12,.03,20),gold,.55,.9,-.6);
+    [0xff5c93,0xffd23f,0x6fe3ff,0x9a7bff].forEach(function(c,k){var h=new T.Group();h.position.set(-1.2+k*.8,2.75,-1.15);gig.add(h);var co2=add(h,new T.ConeGeometry(.42,2.2,20,1,true),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false}),0,-1.1,0);h.rotation.x=-.4;beams.push(h)});
     var cur=null,mode='off',yaw=.28,pitch=.33,busy=0,dirty=true,seen=false,drag=null,dist=20,dum=new T.Object3D(),last=0,clock=0;
     function place(){
       var w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
@@ -2674,11 +2691,12 @@ addEventListener('load',function(){
       var live=paused?0:dt,k=reduce||paused?1:1-Math.pow(.02,dt),on=mode==='peak';clock+=live;
       for(var n in L){var l=L[n],to=n===cur?(l.userData.w||1):.001;l.scale.y+=(to-l.scale.y)*k;l.visible=l.scale.y>.02}
       var want=on?N:mode==='off'?14:kindNow==='wedding'?7:40;
-      for(var sk in stages)stages[sk].visible=sk===(kindNow==='any'?'company':kindNow);
+      for(var sk in stages)stages[sk].visible=sk===kindNow;
+      beams.forEach(function(h,k){h.rotation.z=Math.sin(clock*1.6+k*1.7)*.35});
       for(var i=0;i<N;i++){var q=G[i];q.s+=((i<want?1:0)-q.s)*Math.min(1,k*(.6+(i%5)*.25));var hop=on&&!paused?Math.abs(Math.sin(clock*5+q.p))*.1:0;
         dum.scale.setScalar(Math.max(.001,q.s));dum.position.set(q.x,.21*q.s+hop,q.z);dum.updateMatrix();bodies.setMatrixAt(i,dum.matrix);dum.position.y+=.3*q.s;dum.updateMatrix();heads.setMatrixAt(i,dum.matrix)}
       bodies.instanceMatrix.needsUpdate=heads.instanceMatrix.needsUpdate=true;
-      var party=on&&kindNow!=='company'&&kindNow!=='any';
+      var party=on&&kindNow!=='company';
       couple.visible=on;flame.visible=on;flame.scale.y=1+Math.sin(clock*13)*.2;
       bulbM.color.setHex(on?0xffe9a8:0x8d8490);
       glow.intensity+=((on?1.5:0)-glow.intensity)*k;amb.intensity+=((on?.55:mode==='off'?.75:.5)-amb.intensity)*k;sun.intensity+=((mode==='rain'?.3:.7)-sun.intensity)*k;
