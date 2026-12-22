@@ -2552,5 +2552,138 @@ addEventListener('load',function(){
   .cside ul{margin-bottom:0}
 }
 </style>
+<style>
+.bl-3d{width:100%;max-width:min(560px,78vh);aspect-ratio:1/1;justify-self:center;touch-action:pan-y;cursor:grab;border-radius:24px;user-select:none;-webkit-user-select:none}
+.bl-3d:active{cursor:grabbing}
+.bl-3d canvas{display:block;width:100%;height:100%}
+.bloom .bl-hint{font-size:15px;color:oklch(86% .03 20);margin-bottom:0}
+@media (max-width:860px){.bloom>.bl-3d{order:1}.bl-copy>.bl-now{order:2}}
+</style>
+<script>
+/* the season flower in 3D; the flat SVG stays when WebGL is missing */
+(function(){
+  var box=document.querySelector('.bloom'),svg=box&&box.querySelector('.bl-flower');
+  if(!svg||!window.THREE)return;
+  var R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var now=new Date().getMonth(),FONT=getComputedStyle(document.body).fontFamily;
+  var host=document.createElement('div');host.className='bl-3d';host.tabIndex=0;
+  host.setAttribute('role','slider');host.setAttribute('aria-label','Month');host.setAttribute('aria-valuemin','1');host.setAttribute('aria-valuemax','12');
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));host.appendChild(R.domElement);
+  svg.parentNode.insertBefore(host,svg);svg.style.display='none';
+  var hint=document.createElement('p');hint.className='bl-hint';hint.textContent='Drag to spin the flower. Tap a month.';
+  box.querySelector('.bl-copy').appendChild(hint);
+
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,50);cam.position.set(0,0,7.4);
+  scene.add(new THREE.AmbientLight(0xffffff,.62));
+  var sun=new THREE.DirectionalLight(0xfff1dd,.6);sun.position.set(-2,3,5);scene.add(sun);
+  var rim=new THREE.PointLight(0xff5c93,.9,14);rim.position.set(3,-2,3);scene.add(rim);
+  var tiltG=new THREE.Group(),spinG=new THREE.Group();tiltG.add(spinG);scene.add(tiltG);
+
+  var sh=new THREE.Shape();
+  sh.moveTo(0,.74);sh.bezierCurveTo(-.2,.92,-.52,1.5,-.46,1.76);sh.bezierCurveTo(-.4,2,-.14,2,0,1.88);
+  sh.bezierCurveTo(.14,2,.4,2,.46,1.76);sh.bezierCurveTo(.52,1.5,.2,.92,0,.74);
+  var geo=new THREE.ExtrudeGeometry(sh,{depth:.07,bevelEnabled:true,bevelThickness:.04,bevelSize:.025,bevelSegments:3,curveSegments:18});
+  geo.translate(0,-.74,0);
+  var pos=geo.attributes.position,col=new Float32Array(pos.count*3),a=new THREE.Color(0xf0547a),b=new THREE.Color(0xff9d2e),c=new THREE.Color(0xffd24a),t=new THREE.Color();
+  for(var i=0;i<pos.count;i++){var y=Math.min(1,Math.max(0,pos.getY(i)/1.2));t.copy(y<.5?a:b).lerp(y<.5?b:c,y<.5?y*2:y*2-1);col.set([t.r,t.g,t.b],i*3)}
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  var matOn=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:.1});
+  var matOff=new THREE.MeshStandardMaterial({color:0x96507a,roughness:.55,metalness:.15});
+
+  function label(w,h){
+    var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    var tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearFilter;
+    var s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+    s.renderOrder=2;scene.add(s);
+    s.write=function(lines){var g=cv.getContext('2d');g.clearRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';
+      lines.forEach(function(l){g.font=l[2]+'px '+FONT;g.fillStyle=l[1];g.fillText(l[0],w/2,l[3])});tex.needsUpdate=true};
+    return s;
+  }
+  var petals=NAMES.map(function(n,i){
+    var arm=new THREE.Group(),hinge=new THREE.Group(),mesh=new THREE.Mesh(geo,matOff);
+    arm.rotation.z=-i*Math.PI/6;hinge.position.set(0,.74,(i%2)*.03);mesh.userData.i=i;
+    hinge.add(mesh);arm.add(hinge);spinG.add(arm);
+    var s=label(160,80);s.scale.set(.66,.33,1);
+    return {mesh:mesh,hinge:hinge,label:s,lift:0};
+  });
+  var disc=new THREE.Mesh(new THREE.CylinderGeometry(.72,.76,.2,48),new THREE.MeshStandardMaterial({color:0x3a1533,roughness:.5,metalness:.2}));
+  disc.rotation.x=Math.PI/2;disc.position.z=.08;spinG.add(disc);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.025,10,64),new THREE.MeshStandardMaterial({color:0xf2bd45,roughness:.3,metalness:.5}));
+  ring.position.z=.19;spinG.add(ring);
+  var core=label(320,240);core.scale.set(1.36,1.02,1);
+  var dot=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),new THREE.MeshBasicMaterial({color:0xffffff}));
+  dot.position.set(0,.34,.2);petals[now].hinge.add(dot);
+
+  var spin=0,spinTo=0,tilt=-.72,tiltTo=-.72,sel=-1,dirty=true,seen=false,drag=null,v=new THREE.Vector3();
+  function peak(i){return svg.querySelectorAll('.pt')[i].classList.contains('on')}
+  function city(){return box.querySelector('.bl-cities [aria-pressed="true"]').dataset.n}
+  function paint(){
+    petals.forEach(function(p,i){
+      var on=peak(i);p.mesh.material=on?matOn:matOff;
+      p.label.write([[NAMES[i].slice(0,3),on?'#3a1029':'#ffeef4',i===sel?'700 40':'600 34',40]]);
+    });
+    var m=sel<0?null:NAMES[sel].slice(0,3);
+    core.write(m?[[m,'#fff6ee','600 72',96],[peak(sel)?'peak season':'off peak','#f0cfd8','400 30',158]]
+                :[[document.getElementById('bl-short').textContent,'#fff6ee','600 60',98],['peak season','#f0cfd8','400 28',152]]);
+    var i=sel<0?now:sel;
+    host.setAttribute('aria-valuenow',i+1);
+    host.setAttribute('aria-valuetext',NAMES[i]+': '+(peak(i)?'peak season':'off peak')+' in '+city());
+    dirty=true;
+  }
+  function pick(i){
+    sel=i;var to=Math.PI+i*Math.PI/6;
+    spinTo=to+Math.round((spin-to)/(2*Math.PI))*2*Math.PI;
+    paint();
+    document.getElementById('bl-when').textContent=peak(i)?NAMES[i]+' is peak wedding season in '+city()+'.':NAMES[i]+' is outside '+city()+'’s peak season.';
+  }
+  box.querySelector('.bl-cities').addEventListener('click',function(e){if(e.target.dataset.n){sel=-1;paint()}});
+
+  var ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+  function hit(e){
+    var r=R.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+    ray.setFromCamera(ptr,cam);var h=ray.intersectObjects(petals.map(function(p){return p.mesh}));
+    return h.length?h[0].object.userData.i:-1;
+  }
+  host.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,moved:0};try{host.setPointerCapture(e.pointerId)}catch(x){}});
+  host.addEventListener('pointermove',function(e){
+    if(!drag){if(e.pointerType==='mouse')host.style.cursor=hit(e)<0?'':'pointer';return}
+    var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy);
+    spin=spinTo=spinTo+dx*.01;
+    if(e.pointerType==='mouse')tilt=tiltTo=Math.max(-1.15,Math.min(-.1,tiltTo+dy*.006));
+    dirty=true;
+  });
+  host.addEventListener('pointerup',function(e){if(drag&&drag.moved<8){var i=hit(e);if(i>-1)pick(i)}drag=null});
+  host.addEventListener('pointercancel',function(){drag=null});
+  host.addEventListener('keydown',function(e){
+    var k=e.key,i=sel<0?now:sel;
+    if(k==='ArrowRight'||k==='ArrowUp')i=(i+1)%12;else if(k==='ArrowLeft'||k==='ArrowDown')i=(i+11)%12;else if(k==='Home')i=0;else if(k==='End')i=11;else return;
+    e.preventDefault();pick(i);
+  });
+
+  function size(){var w=host.clientWidth;if(!w)return;R.setSize(w,w,false);dirty=true}
+  new ResizeObserver(size).observe(host);size();
+  /* petals open once, when the flower first comes into view */
+  new IntersectionObserver(function(en){if(en[0].isIntersecting){seen=true;dirty=true}},{threshold:.25}).observe(host);
+  function frame(){
+    requestAnimationFrame(frame);
+    var k=reduce?1:.12,busy=false;
+    petals.forEach(function(p,i){
+      var to=!seen&&!reduce?0:(peak(i)?.5:.06)+(i===sel?.3:0),d=to-p.lift;
+      if(Math.abs(d)>.002){p.lift+=d*k;busy=true}else p.lift=to;
+      p.hinge.rotation.x=p.lift;
+    });
+    if(Math.abs(spinTo-spin)>.002){spin+=(spinTo-spin)*k;busy=true}else spin=spinTo;
+    if(!busy&&!dirty)return;
+    dirty=false;
+    spinG.rotation.z=spin;tiltG.rotation.x=tilt;scene.updateMatrixWorld();
+    petals.forEach(function(p){p.label.position.copy(p.hinge.localToWorld(v.set(0,.86,.2)))});
+    core.position.copy(spinG.localToWorld(v.set(0,0,.24)));
+    R.render(scene,cam);
+  }
+  paint();document.fonts.ready.then(paint);requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
