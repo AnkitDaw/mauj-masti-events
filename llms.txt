@@ -1,0 +1,10 @@
+# Mauj Masti Events
+
+> Event planners for weddings, corporate events and celebrations in Bangalore, Mumbai and Kolkata, India.
+
+## Pages
+- [Home](https://ethical-gray-oryx-10.hostingersite.com/): services, event planning guide, fee calculator, questions and enquiry form
+- [About](https://ethical-gray-oryx-10.hostingersite.com/about.html): what we plan, how we work and our fee
+- [Contact](https://ethical-gray-oryx-10.hostingersite.com/contact.html): phone, WhatsApp and enquiry form
+- [Policies](https://ethical-gray-oryx-10.hostingersite.com/legal.html): privacy, cookies, terms, refunds and business details
+- [Home as Markdown](https://ethical-gray-oryx-10.hostingersite.com/index.md): short text version of the home page

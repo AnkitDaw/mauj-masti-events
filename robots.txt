@@ -1,0 +1,8 @@
+User-agent: Googlebot
+Disallow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+Allow: /
+
+Sitemap: https://ethical-gray-oryx-10.hostingersite.com/sitemap.xml
